@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>PhantomHEN — Executing</title>
+  <title>inplutHen — Executing</title>
   <style>
     :root {
       --red:    #cc0000;
@@ -176,21 +176,6 @@
 
     /* hidden wrap (shown by body.log) */
     #wrap { display:none; }
-
-    /* ── pinned status bar ───────────────────────────────────────── */
-    #statusPin { display:none; }
-    body.log #statusPin {
-      display:block;
-      padding:3px 12px;
-      min-height:16px;
-      background:#060300;
-      border-bottom:1px solid #2a1200;
-      font:10px/1.5 var(--mono);
-      color:#cc8800;
-      letter-spacing:0.08em;
-      white-space:pre-wrap;
-      word-break:break-all;
-    }
   </style>
 </head>
 <body>
@@ -201,9 +186,9 @@
 
   <!-- jb-g.js reads/writes #brand, #ramBox, #spin, #msg, #wrap, #state, #out -->
   <div id="brand">
-    <img src="akatsuki.png" alt="PhantomHEN"/>
-    <b>PHANTOMHEN</b>
-    <span class="sub">FW 14.00 · 14.02 &nbsp;|&nbsp; by iDntUseModz</span>
+    <img src="akatsuki.png" alt="InplutHen"/>
+    <b>LAUNTEDHEN</b>
+    <span class="sub">FW 14.00 · 14.02 · 14.04 &nbsp;|&nbsp; by inplut</span>
   </div>
 
   <div id="ramBox">RAM: checking...</div>
@@ -218,14 +203,13 @@
   <!-- log panel (shown in body.log) -->
   <div id="wrap">
     <div id="state"></div>
-    <div id="statusPin"></div>
     <div id="out"></div>
   </div>
 
-  <p class="byline">PhantomHEN &nbsp;<span>by iDntUseModz</span></p>
+  <p class="byline">inplutHen &nbsp;<span>by inplut</span></p>
 
   <script type="module">
-    import "./jb-g.js?v=phantom-run33";
+    import "./jb-g.js?v=1404f_mod1";
   </script>
 </body>
 </html>

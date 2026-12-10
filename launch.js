@@ -22,13 +22,13 @@
   /* ── inject start button ─────────────────────────────────────────────── */
   const btn = document.createElement("button");
   btn.id = "startBtn";
-  btn.textContent = "LAUNCH PHANTOMHEN";
+  btn.textContent = "LAUNCH HEN";
   btn.style.display = "none"; // hidden until guard passes
   if (content) content.appendChild(btn);
 
   /* ── go ──────────────────────────────────────────────────────────────── */
   function go() {
-    if (countEl) countEl.textContent = "[ PHANTOMHEN LAUNCHING ]";
+    if (countEl) countEl.textContent = "[ INPLUT LAUNCHING ]";
     if (btn) btn.disabled = true;
     location.href = DEST;
   }
@@ -47,5 +47,5 @@
 
   /* NO AUTO-START. The user must click to begin. */
   if (countEl) countEl.textContent =
-    "PhantomHEN ready. 14.02 / 14.04 kernel exploit loaded. Click to begin.";
+    "InplutHen ready. 14.02 / 14.04(Test) kernel exploit loaded . Click to begin.";
 })();

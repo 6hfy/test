@@ -20,7 +20,7 @@ const params = new URLSearchParams(location.search);
    success and when the ladder is exhausted. Only a failure that actually
    reached the primitive is retried -- a preflight refusal or an unsupported
    browser would reload forever for nothing. */
-const AUTOPROBE = params.get("autoprobe") === "1";
+const AUTOPROBE = params.get("autoprobe") === "0";
 const AUTOPROBE_KEY = "jb1404-autoprobe-mem";
 const AUTOPROBE_LAST = 5;
 let primitiveStarted = false;

@@ -378,6 +378,48 @@ let allDone = false, payloadRunning = false;
       }
     }
 
+    if (key === "14.04") {
+      mark(
+        "WK1404-READ",
+        "expm1Cell=" + cell +
+        " nativeFn=" + nativeFn +
+        " wkBase=" + webkitBase +
+        " errFn=" + errorFn +
+        " lkBase=" + libkernelBase
+      );
+      const wkKeys = [
+        "wk_expm1_builtin",
+        "wk___imp___error",
+        "wk_POP_RDI_RET",
+        "wk_POP_RSI_RET",
+        "wk_POP_RDX_RET",
+        "wk_CSSFontFace_vtable",
+      ];
+      for (const k of wkKeys) {
+        const rva = off[k];
+        if (typeof rva === "number") {
+          try {
+            const addr = webkitBase.add32(rva);
+            const u32 = p.read4(addr);
+            mark(
+              "WK1404-PROBE",
+              k + "=0x" + rva.toString(16) +
+              " -> " + addr +
+              " u32=0x" + (u32 >>> 0).toString(16)
+            );
+          } catch (wkErr) {
+            mark(
+              "WK1404-PROBE",
+              k + "=0x" + rva.toString(16) +
+              " err=" + String(wkErr)
+            );
+          }
+        } else {
+          mark("WK1404-PROBE", k + "=undefined");
+        }
+      }
+    }
+
     mark("BASES", "webkit=" + webkitBase + " libkernel=" + libkernelBase);
     const aligned = (v) => v.hi > 0 && (v.low & 0x3fff) === 0;
     if (!check("module-bases-0x4000-aligned", aligned(webkitBase) && aligned(libkernelBase), "")) return;
